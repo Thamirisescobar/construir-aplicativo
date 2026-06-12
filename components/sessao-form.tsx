@@ -97,9 +97,13 @@ export function SessaoForm({
         <div className="grid gap-4 py-2">
           <div className="grid gap-2">
             <Label>Paciente</Label>
-            <Select value={pacienteId} onValueChange={setPacienteId}>
+            <Select value={pacienteId} onValueChange={(v) => setPacienteId(v ?? "")}>
               <SelectTrigger>
-                <SelectValue placeholder="Selecione" />
+                <SelectValue placeholder="Selecione">
+                  {(value: string) =>
+                    pacientes.find((p) => p.id === value)?.nome ?? "Selecione"
+                  }
+                </SelectValue>
               </SelectTrigger>
               <SelectContent>
                 {pacientes.map((p) => (

@@ -124,13 +124,13 @@ export function PacientesView({
                 </div>
                 <DropdownMenu>
                   <DropdownMenuTrigger
-                    asChild
                     onClick={(e) => e.stopPropagation()}
-                  >
-                    <Button variant="ghost" size="icon" className="size-8">
-                      <MoreVertical className="size-4" />
-                    </Button>
-                  </DropdownMenuTrigger>
+                    render={
+                      <Button variant="ghost" size="icon" className="size-8">
+                        <MoreVertical className="size-4" />
+                      </Button>
+                    }
+                  />
                   <DropdownMenuContent
                     align="end"
                     onClick={(e) => e.stopPropagation()}

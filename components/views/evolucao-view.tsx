@@ -61,9 +61,13 @@ export function EvolucaoView() {
   return (
     <div className="flex flex-col gap-5">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <Select value={pacienteId} onValueChange={setPacienteId}>
+        <Select value={pacienteId} onValueChange={(v) => setPacienteId(v ?? "")}>
           <SelectTrigger className="w-full sm:w-64">
-            <SelectValue placeholder="Selecione um paciente" />
+            <SelectValue placeholder="Selecione um paciente">
+              {(value: string) =>
+                pacientes.find((p) => p.id === value)?.nome ?? "Selecione um paciente"
+              }
+            </SelectValue>
           </SelectTrigger>
           <SelectContent>
             {pacientes.map((p) => (
@@ -174,9 +178,9 @@ export function EvolucaoView() {
                     borderRadius: "0.75rem",
                     color: "var(--popover-foreground)",
                   }}
-                  formatter={(v: number, _n, item) => [
+                  formatter={(v, _n, item) => [
                     `${v}/100`,
-                    item?.payload?.escala ?? "Avaliação",
+                    (item?.payload as { escala?: string })?.escala ?? "Avaliação",
                   ]}
                   labelFormatter={(label, payload) =>
                     `${label} · ${payload?.[0]?.payload?.data ?? ""}`

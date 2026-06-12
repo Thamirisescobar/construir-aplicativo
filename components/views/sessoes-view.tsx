@@ -53,9 +53,15 @@ export function SessoesView({
   return (
     <div className="flex flex-col gap-5">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <Select value={filtro} onValueChange={setFiltro}>
+        <Select value={filtro} onValueChange={(v) => setFiltro(v ?? "todos")}>
           <SelectTrigger className="w-full sm:w-64">
-            <SelectValue />
+            <SelectValue>
+              {(value: string) =>
+                value === "todos"
+                  ? "Todos os pacientes"
+                  : pacientes.find((p) => p.id === value)?.nome ?? "Todos os pacientes"
+              }
+            </SelectValue>
           </SelectTrigger>
           <SelectContent>
             <SelectItem value="todos">Todos os pacientes</SelectItem>
