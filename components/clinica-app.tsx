@@ -1,6 +1,6 @@
 "use client"
 
-import { useState } from "react"
+import { useState, useEffect } from "react"
 import {
   SidebarProvider,
   SidebarInset,
@@ -14,6 +14,7 @@ import { SessoesView } from "@/components/views/sessoes-view"
 import { AgendaView } from "@/components/views/agenda-view"
 import { EvolucaoView } from "@/components/views/evolucao-view"
 import { AnamneseView } from "@/components/views/anamnese-view"
+import { ConfiguracoesView } from "@/components/views/configuracoes-view"
 
 const TITULOS: Record<View, { titulo: string; descricao: string }> = {
   dashboard: {
@@ -37,11 +38,34 @@ const TITULOS: Record<View, { titulo: string; descricao: string }> = {
     titulo: "Anamnese Psicopedagógica",
     descricao: "Gerencie anamenses online dos pacientes",
   },
+  configuracoes: {
+    titulo: "Configurações",
+    descricao: "Gerencie os dados da sua clínica",
+  },
 }
 
 export function ClinicaApp() {
   const [view, setView] = useState<View>("dashboard")
   const [filtroSessoes, setFiltroSessoes] = useState<string | undefined>()
+  const [clinicaInfo, setClinicaInfo] = useState<any>(null)
+  const [loadingClinica, setLoadingClinica] = useState(true)
+
+  useEffect(() => {
+    const loadClinicaInfo = async () => {
+      try {
+        const response = await fetch('/api/clinica/get')
+        if (response.ok) {
+          const info = await response.json()
+          setClinicaInfo(info)
+        }
+      } catch (err) {
+        console.error('Error loading clinica info:', err)
+      } finally {
+        setLoadingClinica(false)
+      }
+    }
+    loadClinicaInfo()
+  }, [])
 
   function irParaSessoes(pacienteId: string) {
     setFiltroSessoes(pacienteId)
@@ -81,6 +105,9 @@ export function ClinicaApp() {
           {view === "agenda" && <AgendaView />}
           {view === "evolucao" && <EvolucaoView />}
           {view === "anamnese" && <AnamneseView />}
+          {view === "configuracoes" && !loadingClinica && clinicaInfo && (
+            <ConfiguracoesView clinicaInfo={clinicaInfo} />
+          )}
         </main>
       </SidebarInset>
     </SidebarProvider>

@@ -54,7 +54,6 @@ export const verification = pgTable('verification', {
 })
 
 // --- Tabelas da Clínica Thamiris Escobar --------------------------------
-// Tabelas para armazenar dados de pacientes, sessões, agenda e anamnesses
 
 export const pacientes = pgTable('pacientes', {
   id: text('id').primaryKey(),
@@ -65,10 +64,25 @@ export const pacientes = pgTable('pacientes', {
   email: text('email'),
   diagnostico: text('diagnostico'),
   queixaPrincipal: text('queixaPrincipal'),
-  tecnicas: text('tecnicas').notNull(), // JSON stringified array
+  tecnicas: text('tecnicas').notNull(),
   status: text('status').notNull().default('ativo'),
   dataInicio: text('dataInicio').notNull(),
   observacoes: text('observacoes'),
+  createdAt: timestamp('createdAt').notNull().defaultNow(),
+  updatedAt: timestamp('updatedAt').notNull().defaultNow(),
+})
+
+export const clinicaInfo = pgTable('clinica_info', {
+  id: text('id').primaryKey(),
+  userId: text('userId').notNull().unique(),
+  nomeClinica: text('nomeClinica').notNull().default('Clínica Thamiris Escobar'),
+  responsavel: text('responsavel').default('Thamiris Escobar'),
+  logoUrl: text('logoUrl'),
+  telefone: text('telefone').default('53 98417-7407'),
+  whatsapp: text('whatsapp').default('53 98417-7407'),
+  instagram: text('instagram').default('@thamirisescobar'),
+  endereco: text('endereco'),
+  especialidades: text('especialidades').default('Psicopedagogia Clínica, ABA, Neuropsicopedagogia, Neuromodulação'),
   createdAt: timestamp('createdAt').notNull().defaultNow(),
   updatedAt: timestamp('updatedAt').notNull().defaultNow(),
 })
