@@ -46,21 +46,22 @@ export function AppSidebar({
   return (
     <Sidebar>
       <SidebarHeader>
-        <div className="flex items-center gap-3 px-3 py-4 border-b border-sidebar-border">
-          <div className="flex size-12 items-center justify-center flex-shrink-0 rounded-lg shadow-md">
+        <div className="flex flex-col items-center justify-center px-3 py-4 border-b border-sidebar-border gap-3">
+          <div className="flex size-20 items-center justify-center flex-shrink-0 rounded-lg shadow-lg">
             <Image 
               src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/logo-8rscBw0D4MwsEywAY6j5lXQ0OYi9m8.jpeg"
               alt="Clínica Thamiris Escobar"
-              width={48}
-              height={48}
+              width={68}
+              height={68}
+              quality={95}
               className="rounded-lg"
             />
           </div>
-          <div className="flex flex-col flex-1 min-w-0">
+          <div className="flex flex-col text-center">
             <span className="text-sm font-bold leading-tight text-sidebar-foreground font-serif">
               Clínica Thamiris Escobar
             </span>
-            <span className="text-xs text-muted-foreground truncate">Psicopedagogia Clínica</span>
+            <span className="text-xs text-muted-foreground">Psicopedagogia Clínica</span>
           </div>
         </div>
       </SidebarHeader>

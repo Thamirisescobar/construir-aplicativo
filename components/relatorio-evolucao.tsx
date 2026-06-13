@@ -61,20 +61,21 @@ export function RelatorioEvolucao({
   return (
     <div className="print:p-8 space-y-8 bg-white">
       {/* Header com Logo */}
-      <div className="flex gap-6 items-start border-b-2 border-primary pb-6">
+      <div className="flex flex-col items-center justify-center border-b-2 border-primary pb-6 gap-4">
         <div className="flex-shrink-0">
-          <div className="relative w-20 h-20">
+          <div className="relative w-32 h-32">
             <Image
               src={logoUrl}
               alt={nomeClinica}
-              width={80}
-              height={80}
-              className="rounded-lg shadow-sm object-contain"
+              width={112}
+              height={112}
+              quality={95}
+              className="rounded-lg shadow-md object-contain"
             />
           </div>
         </div>
 
-        <div className="flex-1">
+        <div className="text-center">
           <h1 className="text-2xl font-bold font-serif text-foreground">
             {nomeClinica}
           </h1>

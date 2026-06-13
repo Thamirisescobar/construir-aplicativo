@@ -35,22 +35,23 @@ export function AnamneseHeader({
   return (
     <div className="print:p-8 space-y-6 border-b-2 border-primary pb-6 mb-6">
       {/* Logo e Informações da Clínica */}
-      <div className="flex gap-6 items-start">
+      <div className="flex flex-col items-center justify-center gap-4">
         {/* Logo */}
         <div className="flex-shrink-0">
-          <div className="relative w-24 h-24">
+          <div className="relative w-40 h-40">
             <Image
               src={logoUrl}
               alt={nomeClinica}
-              width={96}
-              height={96}
-              className="rounded-lg shadow-sm object-contain"
+              width={134}
+              height={134}
+              quality={95}
+              className="rounded-lg shadow-md object-contain"
             />
           </div>
         </div>
 
         {/* Informações Clínica */}
-        <div className="flex-1">
+        <div className="text-center">
           <h1 className="text-2xl font-bold font-serif text-foreground mb-1">
             {nomeClinica}
           </h1>

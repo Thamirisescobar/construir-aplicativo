@@ -44,13 +44,14 @@ export function AuthForm({ mode }: { mode: 'sign-in' | 'sign-up' }) {
     <main className="min-h-svh bg-background flex items-center justify-center px-4">
       <Card className="w-full max-w-sm p-6">
         {/* Logo e Nome da Clínica */}
-        <div className="flex flex-col items-center justify-center gap-3 mb-8 pb-6 border-b border-border">
-          <div className="relative w-16 h-16 flex-shrink-0">
+        <div className="flex flex-col items-center justify-center gap-4 mb-8 pb-6 border-b border-border">
+          <div className="relative w-24 h-24 flex-shrink-0">
             <Image 
               src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/logo-8rscBw0D4MwsEywAY6j5lXQ0OYi9m8.jpeg"
               alt="Clínica Thamiris Escobar"
-              width={64}
-              height={64}
+              width={90}
+              height={90}
+              quality={95}
               className="rounded-lg"
             />
           </div>

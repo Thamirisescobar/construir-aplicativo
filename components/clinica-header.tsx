@@ -29,12 +29,13 @@ export function ClinicaHeader({
     return (
       <div className="flex items-center gap-2 py-2 px-4 border-b border-border">
         {showLogo && (
-          <div className="relative w-8 h-8 flex-shrink-0">
+          <div className="relative w-11 h-11 flex-shrink-0">
             <Image
               src={logoUrl}
               alt={nomeClinica}
-              width={32}
-              height={32}
+              width={45}
+              height={45}
+              quality={95}
               className="rounded"
             />
           </div>
@@ -51,19 +52,20 @@ export function ClinicaHeader({
     <div className="w-full border-b border-border bg-card">
       <div className="max-w-4xl mx-auto px-6 py-8">
         {/* Logo e Nome */}
-        <div className="flex items-start gap-4 mb-6">
+        <div className="flex flex-col items-center justify-center mb-8 gap-4">
           {showLogo && (
-            <div className="relative w-20 h-20 flex-shrink-0">
+            <div className="relative w-32 h-32 flex-shrink-0">
               <Image
                 src={logoUrl}
                 alt={nomeClinica}
-                width={80}
-                height={80}
-                className="rounded-lg shadow-sm"
+                width={112}
+                height={112}
+                quality={95}
+                className="rounded-lg shadow-md"
               />
             </div>
           )}
-          <div className="flex-1">
+          <div className="flex flex-col text-center">
             <h1 className="text-3xl font-bold text-foreground font-serif">
               {nomeClinica}
             </h1>
