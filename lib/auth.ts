@@ -15,9 +15,22 @@ export const auth = betterAuth({
     autoSignIn: true,
   },
   trustedOrigins: [
+    // Desenvolvimento local
     'http://localhost:3000',
     'http://localhost:3001',
-    ...(process.env.V0_RUNTIME_URL ? [process.env.V0_RUNTIME_URL] : []),
+    'http://localhost:5173',
+    // V0 Runtime (servidor do v0)
+    ...(process.env.V0_RUNTIME_URL
+      ? [
+          process.env.V0_RUNTIME_URL,
+          // Remover protocol para match com variações
+          process.env.V0_RUNTIME_URL.replace(/^https?:\/\//, ''),
+        ]
+      : []),
+    // V0 Sandbox iframes (*.v0.app)
+    'https://*.v0.app',
+    'http://*.v0.app',
+    // Vercel Preview/Production
     ...(process.env.VERCEL_URL ? [`https://${process.env.VERCEL_URL}`] : []),
     ...(process.env.VERCEL_PROJECT_PRODUCTION_URL
       ? [`https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`]

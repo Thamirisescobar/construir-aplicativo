@@ -57,87 +57,87 @@ export const verification = pgTable('verification', {
 
 export const pacientes = pgTable('pacientes', {
   id: text('id').primaryKey(),
-  userId: text('userId').notNull(),
+  userId: text('userid').notNull(), // Coluna no banco é 'userid' em minúsculas
   nome: text('nome').notNull(),
-  dataNascimento: text('dataNascimento').notNull(),
+  dataNascimento: text('datanascimento').notNull(),
   telefone: text('telefone'),
   email: text('email'),
   diagnostico: text('diagnostico'),
-  queixaPrincipal: text('queixaPrincipal'),
+  queixaPrincipal: text('queixaprincipal'),
   tecnicas: text('tecnicas').notNull(),
   status: text('status').notNull().default('ativo'),
-  dataInicio: text('dataInicio').notNull(),
+  dataInicio: text('datainicio').notNull(),
   observacoes: text('observacoes'),
-  createdAt: timestamp('createdAt').notNull().defaultNow(),
-  updatedAt: timestamp('updatedAt').notNull().defaultNow(),
+  createdAt: timestamp('createdat').notNull().defaultNow(),
+  updatedAt: timestamp('updatedat').notNull().defaultNow(),
 })
 
 export const clinicaInfo = pgTable('clinica_info', {
   id: text('id').primaryKey(),
-  userId: text('userId').notNull().unique(),
-  nomeClinica: text('nomeClinica').notNull().default('Clínica Thamiris Escobar'),
-  nomeProfissional: text('nomeProfissional').default('Thamiris Escobar'),
+  userId: text('userid').notNull().unique(),
+  nomeClinica: text('nomeclinica').notNull().default('Clínica Thamiris Escobar'),
+  nomeProfissional: text('nomeprofissional').default('Thamiris Escobar'),
   responsavel: text('responsavel').default('Thamiris Escobar'),
   cpf_cnpj: text('cpf_cnpj'),
   email: text('email'),
-  logoUrl: text('logoUrl'),
+  logoUrl: text('logourl'),
   telefone: text('telefone').default('53 98417-7407'),
   whatsapp: text('whatsapp').default('53 98417-7407'),
   instagram: text('instagram').default('@thamirisescobar'),
   endereco: text('endereco'),
   especialidades: text('especialidades').default('Psicopedagogia Clínica, ABA, Neuropsicopedagogia, Neuromodulação, Desenvolvimento Cognitivo'),
-  createdAt: timestamp('createdAt').notNull().defaultNow(),
-  updatedAt: timestamp('updatedAt').notNull().defaultNow(),
+  createdAt: timestamp('createdat').notNull().defaultNow(),
+  updatedAt: timestamp('updatedat').notNull().defaultNow(),
 })
 
 export const sessoes = pgTable('sessoes', {
   id: text('id').primaryKey(),
-  userId: text('userId').notNull(),
-  pacienteId: text('pacienteId').notNull(),
+  userId: text('userid').notNull(),
+  pacienteId: text('pacienteid').notNull(),
   data: text('data').notNull(),
   tecnica: text('tecnica').notNull(),
-  numeroSessao: integer('numeroSessao').notNull(),
-  duracaoMin: integer('duracaoMin').notNull(),
+  numeroSessao: integer('numerosessao').notNull(),
+  duracaoMin: integer('duracaomin').notNull(),
   intensidade: text('intensidade'),
   area: text('area'),
   parametros: text('parametros').notNull(),
-  escalaNome: text('escalaNome').notNull(),
-  escalaValor: integer('escalaValor').notNull(),
+  escalaNome: text('escalanome').notNull(),
+  escalaValor: integer('escalavalor').notNull(),
   observacoes: text('observacoes'),
-  createdAt: timestamp('createdAt').notNull().defaultNow(),
-  updatedAt: timestamp('updatedAt').notNull().defaultNow(),
+  createdAt: timestamp('createdat').notNull().defaultNow(),
+  updatedAt: timestamp('updatedat').notNull().defaultNow(),
 })
 
 export const agendamentos = pgTable('agendamentos', {
   id: text('id').primaryKey(),
-  userId: text('userId').notNull(),
-  pacienteId: text('pacienteId').notNull(),
+  userId: text('userid').notNull(),
+  pacienteId: text('pacienteid').notNull(),
   data: text('data').notNull(),
   hora: text('hora').notNull(),
   tecnica: text('tecnica').notNull(),
   status: text('status').notNull().default('agendado'),
-  recorrencia: text('recorrencia'), // 'semanal' ou null
-  diasSemana: text('diasSemana'), // JSON array: ["segunda", "terca", "quarta", "quinta", "sexta", "sabado", "domingo"]
-  semanas: integer('semanas'), // 4, 8, 12 semanas
-  agendamentoOriginalId: text('agendamentoOriginalId'), // FK para agendamento pai se for recorrente
-  createdAt: timestamp('createdAt').notNull().defaultNow(),
-  updatedAt: timestamp('updatedAt').notNull().defaultNow(),
+  recorrencia: text('recorrencia'),
+  diasSemana: text('diassemana'),
+  semanas: integer('semanas'),
+  agendamentoOriginalId: text('agendamentooriginalid'),
+  createdAt: timestamp('createdat').notNull().defaultNow(),
+  updatedAt: timestamp('updatedat').notNull().defaultNow(),
 })
 
 export const responsaveis = pgTable('responsaveis', {
   id: text('id').primaryKey(),
-  userId: text('userId').notNull(),
+  userId: text('userid').notNull(),
   nome: text('nome').notNull(),
   cpf: text('cpf'),
   rg: text('rg'),
-  dataNascimento: text('dataNascimento'),
+  dataNascimento: text('datanascimento'),
   telefone: text('telefone'),
   whatsapp: text('whatsapp'),
   email: text('email'),
   endereco: text('endereco'),
-  grauParentesco: text('grauParentesco').notNull(),
-  createdAt: timestamp('createdAt').notNull().defaultNow(),
-  updatedAt: timestamp('updatedAt').notNull().defaultNow(),
+  grauParentesco: text('grauparentesco').notNull(),
+  createdAt: timestamp('createdat').notNull().defaultNow(),
+  updatedAt: timestamp('updatedat').notNull().defaultNow(),
 })
 
 export const pacienteResponsavel = pgTable('paciente_responsavel', {
@@ -150,71 +150,71 @@ export const pacienteResponsavel = pgTable('paciente_responsavel', {
 
 export const anamnesses = pgTable('anamnesses', {
   id: text('id').primaryKey(),
-  userId: text('userId').notNull(),
-  pacienteId: text('pacienteId').notNull(),
-  dataPreenchimento: text('dataPreenchimento').notNull(),
-  concluidoPelos: text('concluidoPelos'),
-  queixaPrincipal: text('queixaPrincipal').notNull(),
-  tempoQueixa: text('tempoQueixa'),
+  userId: text('userid').notNull(),
+  pacienteId: text('pacienteid').notNull(),
+  dataPreenchimento: text('datapreenchimento').notNull(),
+  concluidoPelos: text('concluidopelos'),
+  queixaPrincipal: text('queixaprincipal').notNull(),
+  tempoQueixa: text('tempoqueixa'),
   gestacao: text('gestacao'),
   parto: text('parto'),
-  complicacoesGestacao: text('complicacoesGestacao'),
-  partoTempoPrematuro: boolean('partoTempoPrematuro').default(false),
-  partoPesoNascimento: text('partoPesoNascimento'),
-  desenvolvimentoMotor: text('desenvolvimentoMotor'), // JSON
-  linguagem: text('linguagem'), // JSON
-  sono: text('sono'), // JSON
-  alimentacao: text('alimentacao'), // JSON
-  escolarizacao: text('escolarizacao'), // JSON
-  comportamento: text('comportamento'), // JSON
-  atencaoAprendizagem: text('atencaoAprendizagem'), // JSON
-  historicoMedico: text('historicoMedico'), // JSON
-  diagnosticosLaudos: text('diagnosticosLaudos'),
-  objetivosFamilia: text('objetivosFamilia'),
-  consentimentoProcessamento: boolean('consentimentoProcessamento').default(false),
-  createdAt: timestamp('createdAt').notNull().defaultNow(),
-  updatedAt: timestamp('updatedAt').notNull().defaultNow(),
+  complicacoesGestacao: text('complicacoesgestacao'),
+  partoTempoPrematuro: boolean('partotempoprematuro').default(false),
+  partoPesoNascimento: text('partopeson ascimento'),
+  desenvolvimentoMotor: text('desenvolvimentomotor'),
+  linguagem: text('linguagem'),
+  sono: text('sono'),
+  alimentacao: text('alimentacao'),
+  escolarizacao: text('escolarizacao'),
+  comportamento: text('comportamento'),
+  atencaoAprendizagem: text('atencaoaprendizagem'),
+  historicoMedico: text('historicomedico'),
+  diagnosticosLaudos: text('diagnosticoslaudos'),
+  objetivosFamilia: text('objetivosfamilia'),
+  consentimentoProcessamento: boolean('consentimentoprocessamento').default(false),
+  createdAt: timestamp('createdat').notNull().defaultNow(),
+  updatedAt: timestamp('updatedat').notNull().defaultNow(),
 })
 
 export const evolucoes = pgTable('evolucoes', {
   id: text('id').primaryKey(),
-  userId: text('userId').notNull(),
-  pacienteId: text('pacienteId').notNull(),
-  sessaoId: text('sessaoId').notNull(),
+  userId: text('userid').notNull(),
+  pacienteId: text('pacienteid').notNull(),
+  sessaoId: text('sessaoid').notNull(),
   data: text('data').notNull(),
   escala: text('escala').notNull(),
   valor: integer('valor').notNull(),
   observacoes: text('observacoes'),
-  createdAt: timestamp('createdAt').notNull().defaultNow(),
-  updatedAt: timestamp('updatedAt').notNull().defaultNow(),
+  createdAt: timestamp('createdat').notNull().defaultNow(),
+  updatedAt: timestamp('updatedat').notNull().defaultNow(),
 })
 
 export const faturamentos = pgTable('faturamentos', {
   id: text('id').primaryKey(),
-  userId: text('userId').notNull(),
-  pacienteId: text('pacienteId').notNull(),
+  userId: text('userid').notNull(),
+  pacienteId: text('pacienteid').notNull(),
   servico: text('servico').notNull(),
   valor: decimal('valor', { precision: 10, scale: 2 }).notNull(),
-  dataCriacao: timestamp('dataCriacao').notNull().defaultNow(),
-  dataVencimento: timestamp('dataVencimento').notNull(),
+  dataCriacao: timestamp('datacriacao').notNull().defaultNow(),
+  dataVencimento: timestamp('datavencimento').notNull(),
   status: text('status').notNull().default('pendente'),
-  formaPagamento: text('formaPagamento'),
-  dataPagamento: timestamp('dataPagamento'),
+  formaPagamento: text('formapagamento'),
+  dataPagamento: timestamp('datapagamento'),
   observacoes: text('observacoes'),
-  createdAt: timestamp('createdAt').notNull().defaultNow(),
-  updatedAt: timestamp('updatedAt').notNull().defaultNow(),
+  createdAt: timestamp('createdat').notNull().defaultNow(),
+  updatedAt: timestamp('updatedat').notNull().defaultNow(),
 })
 
 export const pagamentos = pgTable('pagamentos', {
   id: text('id').primaryKey(),
-  faturamentoId: text('faturamentoId').notNull(),
-  userId: text('userId').notNull(),
+  faturamentoId: text('faturamentoid').notNull(),
+  userId: text('userid').notNull(),
   valor: decimal('valor', { precision: 10, scale: 2 }).notNull(),
-  dataPagamento: timestamp('dataPagamento').notNull().defaultNow(),
-  formaPagamento: text('formaPagamento').notNull(),
+  dataPagamento: timestamp('datapagamento').notNull().defaultNow(),
+  formaPagamento: text('formapagamento').notNull(),
   referencia: text('referencia'),
   observacoes: text('observacoes'),
-  createdAt: timestamp('createdAt').notNull().defaultNow(),
+  createdAt: timestamp('createdat').notNull().defaultNow(),
 })
 
 // Add your app tables below. Always include a plain `userId` column so queries
