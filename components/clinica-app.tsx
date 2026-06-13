@@ -7,8 +7,6 @@ import {
   SidebarTrigger,
 } from "@/components/ui/sidebar"
 import { Separator } from "@/components/ui/separator"
-import { Button } from "@/components/ui/button"
-import { RotateCcw } from "lucide-react"
 import { AppSidebar, type View } from "@/components/app-sidebar"
 import { DashboardView } from "@/components/views/dashboard-view"
 import { PacientesView } from "@/components/views/pacientes-view"
@@ -16,8 +14,6 @@ import { SessoesView } from "@/components/views/sessoes-view"
 import { AgendaView } from "@/components/views/agenda-view"
 import { EvolucaoView } from "@/components/views/evolucao-view"
 import { AnamneseView } from "@/components/views/anamnese-view"
-import { useClinica } from "@/lib/store"
-import { toast } from "sonner"
 
 const TITULOS: Record<View, { titulo: string; descricao: string }> = {
   dashboard: {
@@ -46,7 +42,6 @@ const TITULOS: Record<View, { titulo: string; descricao: string }> = {
 export function ClinicaApp() {
   const [view, setView] = useState<View>("dashboard")
   const [filtroSessoes, setFiltroSessoes] = useState<string | undefined>()
-  const { resetDados } = useClinica()
 
   function irParaSessoes(pacienteId: string) {
     setFiltroSessoes(pacienteId)
@@ -73,18 +68,6 @@ export function ClinicaApp() {
               {TITULOS[view].descricao}
             </p>
           </div>
-          <Button
-            variant="ghost"
-            size="sm"
-            className="gap-2 text-muted-foreground"
-            onClick={() => {
-              resetDados()
-              toast.success("Dados de exemplo restaurados.")
-            }}
-          >
-            <RotateCcw className="size-4" />
-            <span className="hidden sm:inline">Restaurar exemplo</span>
-          </Button>
         </header>
 
         <main className="flex-1 p-4 sm:p-6">
