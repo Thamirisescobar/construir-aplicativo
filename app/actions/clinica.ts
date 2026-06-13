@@ -301,3 +301,13 @@ export async function createEvolucao(data: {
   revalidatePath('/')
   return id
 }
+
+export async function getEvolucoes() {
+  const userId = await getUserId()
+  return db
+    .select()
+    .from(evolucoes)
+    .where(eq(evolucoes.userId, userId))
+    .orderBy(desc(evolucoes.data))
+    .limit(100)
+}

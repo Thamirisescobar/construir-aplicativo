@@ -23,6 +23,7 @@ import {
 } from 'recharts'
 import { Users, Activity, CalendarClock, TrendingUp } from 'lucide-react'
 import { CORES_TECNICA } from '@/lib/helpers'
+import { WelcomeSection } from '@/components/welcome-section'
 
 function MetricCard({
   titulo,
@@ -58,7 +59,7 @@ function MetricCard({
   )
 }
 
-export function DashboardView() {
+export function DashboardView({ onNavigate }: { onNavigate?: (view: string) => void } = {}) {
   const [loading, setLoading] = useState(true)
   const [pacientes, setPacientes] = useState<any[]>([])
   const [sessoes, setSessoes] = useState<any[]>([])
@@ -113,8 +114,18 @@ export function DashboardView() {
 
   return (
     <div className="space-y-6">
-      {/* Cards de Métricas */}
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      {/* Seção de Boas-vindas */}
+      <WelcomeSection onNavigate={onNavigate} />
+
+      {/* Divisor */}
+      <div className="border-t border-gray-200" />
+
+      {/* Análise Detalhada */}
+      <div>
+        <h2 className="text-lg font-semibold text-gray-900 mb-6">Análise Detalhada</h2>
+
+        {/* Cards de Métricas */}
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4 mb-6">
         <MetricCard
           titulo="Pacientes Ativos"
           valor={pacientesAtivos}
@@ -143,10 +154,10 @@ export function DashboardView() {
           icon={TrendingUp}
           cor="oklch(0.72 0.15 145)"
         />
-      </div>
+        </div>
 
-      {/* Gráficos */}
-      <div className="grid gap-6 lg:grid-cols-2">
+        {/* Gráficos */}
+        <div className="grid gap-6 lg:grid-cols-2">
         {/* Gráfico de Sessões por Técnica */}
         <Card>
           <CardHeader>
@@ -209,6 +220,7 @@ export function DashboardView() {
             </ResponsiveContainer>
           </CardContent>
         </Card>
+      </div>
       </div>
     </div>
   )

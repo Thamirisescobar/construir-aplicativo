@@ -100,7 +100,7 @@ export function ClinicaApp() {
         </header>
 
         <main className="flex-1 p-4 sm:p-6">
-          {view === "dashboard" && <DashboardView />}
+          {view === "dashboard" && <DashboardView onNavigate={trocarView} />}
           {view === "pacientes" && (
             <PacientesView onVerSessoes={irParaSessoes} />
           )}
