@@ -14,6 +14,7 @@ import { SessoesView } from "@/components/views/sessoes-view"
 import { AgendaView } from "@/components/views/agenda-view"
 import { EvolucaoView } from "@/components/views/evolucao-view"
 import { AnamneseView } from "@/components/views/anamnese-view"
+import { DashboardFinanceiroView } from "@/components/views/financeiro-view"
 import { ConfiguracoesView } from "@/components/views/configuracoes-view"
 
 const TITULOS: Record<View, { titulo: string; descricao: string }> = {
@@ -37,6 +38,10 @@ const TITULOS: Record<View, { titulo: string; descricao: string }> = {
   anamnese: {
     titulo: "Anamnese Psicopedagógica",
     descricao: "Gerencie anamenses online dos pacientes",
+  },
+  financeiro: {
+    titulo: "Financeiro",
+    descricao: "Gerencie faturamentos e acompanhe a saúde financeira",
   },
   configuracoes: {
     titulo: "Configurações",
@@ -105,6 +110,7 @@ export function ClinicaApp() {
           {view === "agenda" && <AgendaView />}
           {view === "evolucao" && <EvolucaoView />}
           {view === "anamnese" && <AnamneseView />}
+          {view === "financeiro" && <DashboardFinanceiroView />}
           {view === "configuracoes" && !loadingClinica && clinicaInfo && (
             <ConfiguracoesView clinicaInfo={clinicaInfo} />
           )}

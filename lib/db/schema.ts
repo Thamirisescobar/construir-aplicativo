@@ -1,4 +1,4 @@
-import { pgTable, text, timestamp, boolean, integer } from 'drizzle-orm/pg-core'
+import { pgTable, text, timestamp, boolean, integer, decimal } from 'drizzle-orm/pg-core'
 
 // --- Better Auth required tables -------------------------------------------
 // Column names are camelCase to match Better Auth's defaults. Do not rename.
@@ -183,6 +183,34 @@ export const evolucoes = pgTable('evolucoes', {
   observacoes: text('observacoes'),
   createdAt: timestamp('createdAt').notNull().defaultNow(),
   updatedAt: timestamp('updatedAt').notNull().defaultNow(),
+})
+
+export const faturamentos = pgTable('faturamentos', {
+  id: text('id').primaryKey(),
+  userId: text('userId').notNull(),
+  pacienteId: text('pacienteId').notNull(),
+  servico: text('servico').notNull(),
+  valor: decimal('valor', { precision: 10, scale: 2 }).notNull(),
+  dataCriacao: timestamp('dataCriacao').notNull().defaultNow(),
+  dataVencimento: timestamp('dataVencimento').notNull(),
+  status: text('status').notNull().default('pendente'),
+  formaPagamento: text('formaPagamento'),
+  dataPagamento: timestamp('dataPagamento'),
+  observacoes: text('observacoes'),
+  createdAt: timestamp('createdAt').notNull().defaultNow(),
+  updatedAt: timestamp('updatedAt').notNull().defaultNow(),
+})
+
+export const pagamentos = pgTable('pagamentos', {
+  id: text('id').primaryKey(),
+  faturamentoId: text('faturamentoId').notNull(),
+  userId: text('userId').notNull(),
+  valor: decimal('valor', { precision: 10, scale: 2 }).notNull(),
+  dataPagamento: timestamp('dataPagamento').notNull().defaultNow(),
+  formaPagamento: text('formaPagamento').notNull(),
+  referencia: text('referencia'),
+  observacoes: text('observacoes'),
+  createdAt: timestamp('createdAt').notNull().defaultNow(),
 })
 
 // Add your app tables below. Always include a plain `userId` column so queries

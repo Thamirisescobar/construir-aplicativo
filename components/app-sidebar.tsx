@@ -9,6 +9,7 @@ import {
   Brain,
   FileText,
   Settings,
+  DollarSign,
 } from "lucide-react"
 import Image from "next/image"
 import {
@@ -24,7 +25,7 @@ import {
   SidebarMenuItem,
 } from "@/components/ui/sidebar"
 
-export type View = "dashboard" | "pacientes" | "sessoes" | "agenda" | "evolucao" | "anamnese" | "configuracoes"
+export type View = "dashboard" | "pacientes" | "sessoes" | "agenda" | "evolucao" | "anamnese" | "financeiro" | "configuracoes"
 
 const ITENS: { view: View; label: string; icon: typeof LayoutDashboard }[] = [
   { view: "dashboard", label: "Painel", icon: LayoutDashboard },
@@ -33,6 +34,7 @@ const ITENS: { view: View; label: string; icon: typeof LayoutDashboard }[] = [
   { view: "agenda", label: "Agenda", icon: CalendarDays },
   { view: "evolucao", label: "Evolução", icon: TrendingUp },
   { view: "anamnese", label: "Anamnese", icon: FileText },
+  { view: "financeiro", label: "Financeiro", icon: DollarSign },
   { view: "configuracoes", label: "Configurações", icon: Settings },
 ]
 
