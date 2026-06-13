@@ -26,7 +26,10 @@ export async function POST(req: NextRequest) {
         id: `cli_${Date.now()}`,
         userId,
         nomeClinica: data.nomeClinica,
+        nomeProfissional: data.nomeProfissional,
         responsavel: data.responsavel,
+        cpf_cnpj: data.cpf_cnpj,
+        email: data.email,
         telefone: data.telefone,
         whatsapp: data.whatsapp,
         instagram: data.instagram,
@@ -39,7 +42,10 @@ export async function POST(req: NextRequest) {
         .update(clinicaInfo)
         .set({
           nomeClinica: data.nomeClinica,
+          nomeProfissional: data.nomeProfissional,
           responsavel: data.responsavel,
+          cpf_cnpj: data.cpf_cnpj,
+          email: data.email,
           telefone: data.telefone,
           whatsapp: data.whatsapp,
           instagram: data.instagram,

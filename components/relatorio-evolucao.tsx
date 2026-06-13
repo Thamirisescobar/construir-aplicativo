@@ -22,6 +22,9 @@ interface RelatorioEvolucaoProps {
   }>
   clinicaInfo?: {
     nomeClinica?: string
+    nomeProfissional?: string
+    cpf_cnpj?: string
+    email?: string
     logoUrl?: string
     responsavel?: string
     telefone?: string
@@ -38,6 +41,9 @@ export function RelatorioEvolucao({
 }: RelatorioEvolucaoProps) {
   const nomeClinica = clinicaInfo?.nomeClinica || 'Clínica Thamiris Escobar'
   const logoUrl = clinicaInfo?.logoUrl || 'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/logo-8rscBw0D4MwsEywAY6j5lXQ0OYi9m8.jpeg'
+  const nomeProfissional = clinicaInfo?.nomeProfissional || 'Thamiris Escobar'
+  const cpf_cnpj = clinicaInfo?.cpf_cnpj || ''
+  const email = clinicaInfo?.email || ''
   const responsavel = clinicaInfo?.responsavel || 'Thamiris Escobar'
   const telefone = clinicaInfo?.telefone || '53 98417-7407'
   const whatsapp = clinicaInfo?.whatsapp || '53 98417-7407'
@@ -79,25 +85,43 @@ export function RelatorioEvolucao({
           <h1 className="text-2xl font-bold font-serif text-foreground">
             {nomeClinica}
           </h1>
-          <p className="text-sm font-semibold text-primary mb-2">
-            Psicopedagogia Clínica
+          <p className="text-sm font-semibold text-primary mb-1">
+            {nomeProfissional}
           </p>
           <p className="text-xs text-muted-foreground mb-3">
             ABA • Neuropsicopedagogia • Neuromodulação • Desenvolvimento Cognitivo
           </p>
-          <div className="grid grid-cols-2 gap-2 text-xs">
-            <div>
-              <span className="font-semibold">Responsável:</span> {responsavel}
-            </div>
-            <div>
-              <span className="font-semibold">Tel:</span> {telefone}
-            </div>
-            <div>
-              <span className="font-semibold">WhatsApp:</span> {whatsapp}
-            </div>
-            <div>
-              <span className="font-semibold">Instagram:</span> {instagram}
-            </div>
+          <div className="grid grid-cols-2 gap-2 text-xs text-muted-foreground">
+            {cpf_cnpj && (
+              <div>
+                <span className="font-semibold">CPF/CNPJ:</span> {cpf_cnpj}
+              </div>
+            )}
+            {email && (
+              <div>
+                <span className="font-semibold">Email:</span> {email}
+              </div>
+            )}
+            {telefone && (
+              <div>
+                <span className="font-semibold">Tel:</span> {telefone}
+              </div>
+            )}
+            {whatsapp && (
+              <div>
+                <span className="font-semibold">WhatsApp:</span> {whatsapp}
+              </div>
+            )}
+            {instagram && (
+              <div>
+                <span className="font-semibold">Instagram:</span> {instagram}
+              </div>
+            )}
+            {clinicaInfo?.endereco && (
+              <div className="col-span-2">
+                <span className="font-semibold">Endereço:</span> {clinicaInfo.endereco}
+              </div>
+            )}
           </div>
         </div>
       </div>
