@@ -22,12 +22,13 @@ export function ClinicaHeader({
   compact = false 
 }: ClinicaHeaderProps) {
   const nomeClinica = clinicaInfo?.nomeClinica || 'Clínica Thamiris Escobar'
-  const logoUrl = clinicaInfo?.logoUrl
+  // Usar logo customizado do upload, ou fallback para logo oficial
+  const logoUrl = clinicaInfo?.logoUrl || 'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/logo-8rscBw0D4MwsEywAY6j5lXQ0OYi9m8.jpeg'
 
   if (compact) {
     return (
       <div className="flex items-center gap-2 py-2 px-4 border-b border-border">
-        {showLogo && logoUrl && (
+        {showLogo && (
           <div className="relative w-8 h-8 flex-shrink-0">
             <Image
               src={logoUrl}
@@ -51,7 +52,7 @@ export function ClinicaHeader({
       <div className="max-w-4xl mx-auto px-6 py-8">
         {/* Logo e Nome */}
         <div className="flex items-start gap-4 mb-6">
-          {showLogo && logoUrl && (
+          {showLogo && (
             <div className="relative w-20 h-20 flex-shrink-0">
               <Image
                 src={logoUrl}

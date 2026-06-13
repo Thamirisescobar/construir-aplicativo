@@ -8,7 +8,9 @@ import {
   TrendingUp,
   Brain,
   FileText,
+  Settings,
 } from "lucide-react"
+import Image from "next/image"
 import {
   Sidebar,
   SidebarContent,
@@ -44,8 +46,14 @@ export function AppSidebar({
     <Sidebar>
       <SidebarHeader>
         <div className="flex items-center gap-3 px-3 py-4 border-b border-sidebar-border">
-          <div className="flex size-10 items-center justify-center rounded-lg bg-gradient-to-br from-primary to-accent text-primary-foreground shadow-md">
-            <Brain className="size-5 font-bold" />
+          <div className="flex size-12 items-center justify-center flex-shrink-0 rounded-lg shadow-md">
+            <Image 
+              src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/logo-8rscBw0D4MwsEywAY6j5lXQ0OYi9m8.jpeg"
+              alt="Clínica Thamiris Escobar"
+              width={48}
+              height={48}
+              className="rounded-lg"
+            />
           </div>
           <div className="flex flex-col flex-1 min-w-0">
             <span className="text-sm font-bold leading-tight text-sidebar-foreground font-serif">

@@ -2,6 +2,7 @@
 
 import { useState } from 'react'
 import Link from 'next/link'
+import Image from 'next/image'
 import { useRouter } from 'next/navigation'
 import { authClient } from '@/lib/auth-client'
 import { Button } from '@/components/ui/button'
@@ -43,13 +44,17 @@ export function AuthForm({ mode }: { mode: 'sign-in' | 'sign-up' }) {
     <main className="min-h-svh bg-background flex items-center justify-center px-4">
       <Card className="w-full max-w-sm p-6">
         {/* Logo e Nome da Clínica */}
-        <div className="flex items-center justify-center gap-2 mb-8 pb-6 border-b border-border">
-          <div className="flex items-center justify-center size-12 rounded-lg bg-gradient-to-br from-primary to-accent text-primary-foreground shadow-md">
-            <svg className="size-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-              <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm3.5-9c.83 0 1.5-.67 1.5-1.5S16.33 8 15.5 8 14 8.67 14 9.5s.67 1.5 1.5 1.5zm-7 0c.83 0 1.5-.67 1.5-1.5S9.33 8 8.5 8 7 8.67 7 9.5 7.67 11 8.5 11zm3.5 6.5c2.33 0 4.31-1.46 5.11-3.5H6.89c.8 2.04 2.78 3.5 5.11 3.5z" />
-            </svg>
+        <div className="flex flex-col items-center justify-center gap-3 mb-8 pb-6 border-b border-border">
+          <div className="relative w-16 h-16 flex-shrink-0">
+            <Image 
+              src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/logo-8rscBw0D4MwsEywAY6j5lXQ0OYi9m8.jpeg"
+              alt="Clínica Thamiris Escobar"
+              width={64}
+              height={64}
+              className="rounded-lg"
+            />
           </div>
-          <div className="flex flex-col">
+          <div className="flex flex-col text-center">
             <span className="text-sm font-bold leading-tight text-foreground font-serif">
               Clínica Thamiris Escobar
             </span>
