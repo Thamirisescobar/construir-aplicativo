@@ -43,29 +43,31 @@ export function AppSidebar({
   return (
     <Sidebar>
       <SidebarHeader>
-        <div className="flex items-center gap-2.5 px-2 py-3">
-          <div className="flex size-9 items-center justify-center rounded-xl bg-primary text-primary-foreground">
-            <Brain className="size-5" />
+        <div className="flex items-center gap-3 px-3 py-4 border-b border-sidebar-border">
+          <div className="flex size-10 items-center justify-center rounded-lg bg-gradient-to-br from-primary to-accent text-primary-foreground shadow-md">
+            <Brain className="size-5 font-bold" />
           </div>
-          <div className="flex flex-col">
-            <span className="text-sm font-bold leading-tight text-sidebar-foreground">
+          <div className="flex flex-col flex-1 min-w-0">
+            <span className="text-sm font-bold leading-tight text-sidebar-foreground font-serif">
               NeuroMod
             </span>
-            <span className="text-xs text-muted-foreground">Gestão clínica</span>
+            <span className="text-xs text-muted-foreground truncate">Thamiris Escobar</span>
           </div>
         </div>
       </SidebarHeader>
       <SidebarContent>
-        <SidebarGroup>
-          <SidebarGroupLabel>Navegação</SidebarGroupLabel>
-          <SidebarGroupContent>
-            <SidebarMenu>
+        <SidebarGroup className="pt-4">
+          <SidebarGroupLabel className="text-xs font-semibold text-muted-foreground uppercase tracking-widest">
+            Navegação
+          </SidebarGroupLabel>
+          <SidebarGroupContent className="mt-3">
+            <SidebarMenu className="gap-2">
               {ITENS.map((item) => (
                 <SidebarMenuItem key={item.view}>
                   <SidebarMenuButton
                     isActive={view === item.view}
                     onClick={() => onChange(item.view)}
-                    className="data-[active=true]:bg-sidebar-accent data-[active=true]:text-sidebar-accent-foreground data-[active=true]:font-semibold"
+                    className="rounded-md transition-all data-[active=true]:bg-primary data-[active=true]:text-primary-foreground data-[active=true]:font-semibold hover:bg-sidebar-accent/50"
                   >
                     <item.icon className="size-4" />
                     <span>{item.label}</span>
