@@ -10,7 +10,6 @@ import {
 } from '@/app/actions/faturamento'
 import { CardFaturamento } from '@/components/card-faturamento'
 import { FormFaturamento } from '@/components/form-faturamento'
-import { useClinica } from '@/lib/store'
 import {
   TrendingUp,
   DollarSign,

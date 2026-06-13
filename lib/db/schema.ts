@@ -116,6 +116,10 @@ export const agendamentos = pgTable('agendamentos', {
   hora: text('hora').notNull(),
   tecnica: text('tecnica').notNull(),
   status: text('status').notNull().default('agendado'),
+  recorrencia: text('recorrencia'), // 'semanal' ou null
+  diasSemana: text('diasSemana'), // JSON array: ["segunda", "terca", "quarta", "quinta", "sexta", "sabado", "domingo"]
+  semanas: integer('semanas'), // 4, 8, 12 semanas
+  agendamentoOriginalId: text('agendamentoOriginalId'), // FK para agendamento pai se for recorrente
   createdAt: timestamp('createdAt').notNull().defaultNow(),
   updatedAt: timestamp('updatedAt').notNull().defaultNow(),
 })
