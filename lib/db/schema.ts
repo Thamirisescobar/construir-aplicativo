@@ -74,20 +74,20 @@ export const pacientes = pgTable('pacientes', {
 
 export const clinicaInfo = pgTable('clinica_info', {
   id: text('id').primaryKey(),
-  userId: text('userid').notNull().unique(),
-  nomeClinica: text('nomeclinica').notNull().default('Clínica Thamiris Escobar'),
-  nomeProfissional: text('nomeprofissional').default('Thamiris Escobar'),
+  userId: text('userId').notNull().unique(),
+  nomeClinica: text('nomeClinica').notNull().default('Clínica Thamiris Escobar'),
+  nomeProfissional: text('nomeProfissional').default('Thamiris Escobar'),
   responsavel: text('responsavel').default('Thamiris Escobar'),
   cpf_cnpj: text('cpf_cnpj'),
   email: text('email'),
-  logoUrl: text('logourl'),
+  logoUrl: text('logoUrl'),
   telefone: text('telefone').default('53 98417-7407'),
   whatsapp: text('whatsapp').default('53 98417-7407'),
   instagram: text('instagram').default('@thamirisescobar'),
   endereco: text('endereco'),
   especialidades: text('especialidades').default('Psicopedagogia Clínica, ABA, Neuropsicopedagogia, Neuromodulação, Desenvolvimento Cognitivo'),
-  createdAt: timestamp('createdat').notNull().defaultNow(),
-  updatedAt: timestamp('updatedat').notNull().defaultNow(),
+  createdAt: timestamp('createdAt').notNull().defaultNow(),
+  updatedAt: timestamp('updatedAt').notNull().defaultNow(),
 })
 
 export const sessoes = pgTable('sessoes', {
@@ -117,11 +117,11 @@ export const agendamentos = pgTable('agendamentos', {
   tecnica: text('tecnica').notNull(),
   status: text('status').notNull().default('agendado'),
   recorrencia: text('recorrencia'),
-  diasSemana: text('diassemana'),
+  diasSemana: text('diasSemana'),
   semanas: integer('semanas'),
-  agendamentoOriginalId: text('agendamentooriginalid'),
-  createdAt: timestamp('createdat').notNull().defaultNow(),
-  updatedAt: timestamp('updatedat').notNull().defaultNow(),
+  agendamentoOriginalId: text('agendamentoOriginalId'),
+  createdAt: timestamp('createdAt').notNull().defaultNow(),
+  updatedAt: timestamp('updatedAt').notNull().defaultNow(),
 })
 
 export const responsaveis = pgTable('responsaveis', {
@@ -146,6 +146,7 @@ export const pacienteResponsavel = pgTable('paciente_responsavel', {
   responsavelId: text('responsavelId').notNull(),
   principal: boolean('principal').default(false),
   createdAt: timestamp('createdAt').notNull().defaultNow(),
+  updatedAt: timestamp('updatedAt').defaultNow(),
 })
 
 export const anamnesses = pgTable('anamnesses', {
