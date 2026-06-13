@@ -76,14 +76,7 @@ export function AppSidebar({
           </SidebarGroupContent>
         </SidebarGroup>
       </SidebarContent>
-      <SidebarFooter>
-        <div className="rounded-xl bg-sidebar-accent/60 p-3 text-xs text-sidebar-accent-foreground">
-          <p className="font-semibold">Dados locais</p>
-          <p className="mt-1 text-muted-foreground">
-            As informações ficam salvas neste navegador.
-          </p>
-        </div>
-      </SidebarFooter>
+      <SidebarFooter />
     </Sidebar>
   )
 }
