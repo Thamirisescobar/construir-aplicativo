@@ -49,9 +49,9 @@ export function AppSidebar({
           </div>
           <div className="flex flex-col flex-1 min-w-0">
             <span className="text-sm font-bold leading-tight text-sidebar-foreground font-serif">
-              NeuroMod
+              Clínica Thamiris Escobar
             </span>
-            <span className="text-xs text-muted-foreground truncate">Thamiris Escobar</span>
+            <span className="text-xs text-muted-foreground truncate">Psicopedagogia Clínica</span>
           </div>
         </div>
       </SidebarHeader>

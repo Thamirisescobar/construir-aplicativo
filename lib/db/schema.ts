@@ -53,7 +53,7 @@ export const verification = pgTable('verification', {
   updatedAt: timestamp('updatedAt').defaultNow(),
 })
 
-// --- App tables - NeuroMod ------------------------------------------------
+// --- Tabelas da Clínica Thamiris Escobar --------------------------------
 // Tabelas para armazenar dados de pacientes, sessões, agenda e anamnesses
 
 export const pacientes = pgTable('pacientes', {

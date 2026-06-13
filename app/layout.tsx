@@ -11,9 +11,9 @@ const playfair = Playfair_Display({
 })
 
 export const metadata: Metadata = {
-  title: 'NeuroMod · Gestão de Pacientes de Neuromodulação',
+  title: 'Clínica Thamiris Escobar · Psicopedagogia Clínica | ABA • Neuromodulação • Desenvolvimento Cognitivo',
   description:
-    'Acompanhe pacientes, sessões, agenda e evolução clínica em neuromodulação (ETCC/tDCS, Neurofeedback, Biofeedback, HRV, Fotobiomodulação e tVNS).',
+    'Gestão completa de pacientes em psicopedagogia clínica, ABA (Análise do Comportamento Aplicada), neuromodulação (ETCC/tDCS, Neurofeedback, Biofeedback, HRV, Fotobiomodulação e tVNS) e desenvolvimento cognitivo. Acompanhe pacientes, sessões, agenda e evolução clínica.',
   generator: 'v0.app',
   icons: {
     icon: [
