@@ -120,14 +120,25 @@ export const agendamentos = pgTable('agendamentos', {
 export const responsaveis = pgTable('responsaveis', {
   id: text('id').primaryKey(),
   userId: text('userId').notNull(),
-  pacienteId: text('pacienteId').notNull(),
   nome: text('nome').notNull(),
-  parentesco: text('parentesco').notNull(),
+  cpf: text('cpf'),
+  rg: text('rg'),
   dataNascimento: text('dataNascimento'),
-  profissao: text('profissao'),
   telefone: text('telefone'),
+  whatsapp: text('whatsapp'),
+  email: text('email'),
+  endereco: text('endereco'),
+  grauParentesco: text('grauParentesco').notNull(),
   createdAt: timestamp('createdAt').notNull().defaultNow(),
   updatedAt: timestamp('updatedAt').notNull().defaultNow(),
+})
+
+export const pacienteResponsavel = pgTable('paciente_responsavel', {
+  id: text('id').primaryKey(),
+  pacienteId: text('pacienteId').notNull(),
+  responsavelId: text('responsavelId').notNull(),
+  principal: boolean('principal').default(false),
+  createdAt: timestamp('createdAt').notNull().defaultNow(),
 })
 
 export const anamnesses = pgTable('anamnesses', {

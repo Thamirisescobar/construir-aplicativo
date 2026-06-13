@@ -1,7 +1,10 @@
 "use client"
 
+import { useState, useEffect } from "react"
 import { useClinica } from "@/lib/store"
 import { AnamneseHeader } from "@/components/anamnese-header"
+import { AnamneseResponsaveis } from "@/components/anamnese-responsaveis"
+import { obterResponsaveisPaciente } from "@/app/actions/responsaveis"
 import {
   Dialog,
   DialogContent,
@@ -20,7 +23,22 @@ export function VisualizadorAnamnese({
   onOpenChange: (v: boolean) => void
 }) {
   const { anamnesses } = useClinica()
+  const [responsaveis, setResponsaveis] = useState<any[]>([])
   const anamnese = anamnesses.find((a) => a.id === anamneseId)
+
+  useEffect(() => {
+    if (anamnese && open) {
+      const carregarResponsaveis = async () => {
+        try {
+          const dados = await obterResponsaveisPaciente(anamnese.pacienteId)
+          setResponsaveis(dados)
+        } catch (err) {
+          console.error('Erro ao carregar responsáveis:', err)
+        }
+      }
+      carregarResponsaveis()
+    }
+  }, [anamnese, open])
 
   if (!anamnese) return null
 
@@ -82,6 +100,16 @@ export function VisualizadorAnamnese({
         />
 
         <div className="space-y-6 text-sm">
+          {responsaveis.length > 0 && (
+            <>
+              <AnamneseResponsaveis 
+                responsaveis={responsaveis} 
+                pacienteNome={anamnese.pacienteNome} 
+              />
+              <hr />
+            </>
+          )}
+
           {anamnese.queixaPrincipal && (
             <div>
               <h3 className="mb-2 text-lg font-bold text-foreground">Queixa Principal</h3>
