@@ -25,19 +25,50 @@ export function AuthForm({ mode }: { mode: 'sign-in' | 'sign-up' }) {
     setError(null)
     setLoading(true)
 
-    const { error } = isSignUp
-      ? await authClient.signUp.email({ email, password, name })
-      : await authClient.signIn.email({ email, password })
-
-    setLoading(false)
-
-    if (error) {
-      setError(error.message ?? 'Algo deu errado')
+    // Validação de campos
+    if (isSignUp && !name.trim()) {
+      setError('Por favor, preencha o nome')
+      setLoading(false)
       return
     }
 
-    router.push('/')
-    router.refresh()
+    if (!email.trim()) {
+      setError('Por favor, preencha o e-mail')
+      setLoading(false)
+      return
+    }
+
+    if (!password.trim()) {
+      setError('Por favor, preencha a senha')
+      setLoading(false)
+      return
+    }
+
+    if (password.length < 8) {
+      setError('A senha deve ter no mínimo 8 caracteres')
+      setLoading(false)
+      return
+    }
+
+    try {
+      const result = isSignUp
+        ? await authClient.signUp.email({ email, password, name })
+        : await authClient.signIn.email({ email, password })
+
+      const { error } = result
+
+      if (error) {
+        setError(error.message ?? 'Algo deu errado')
+        setLoading(false)
+        return
+      }
+
+      router.push('/')
+      router.refresh()
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Erro inesperado')
+      setLoading(false)
+    }
   }
 
   return (
@@ -112,9 +143,9 @@ export function AuthForm({ mode }: { mode: 'sign-in' | 'sign-up' }) {
           </div>
 
           {error && (
-            <p className="text-sm text-destructive" role="alert">
-              {error}
-            </p>
+            <div className="p-3 bg-destructive/10 border border-destructive/20 rounded-md" role="alert">
+              <p className="text-sm text-destructive font-medium">{error}</p>
+            </div>
           )}
 
           <Button type="submit" disabled={loading} className="w-full">
