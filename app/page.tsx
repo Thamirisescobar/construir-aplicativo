@@ -1,3 +1,5 @@
+"use client"
+
 import { ClinicaProvider } from "@/lib/store"
 import { ClinicaApp } from "@/components/clinica-app"
 

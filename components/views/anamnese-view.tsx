@@ -115,7 +115,7 @@ export function AnamneseView() {
                   </TableRow>
                 ) : (
                   pacientesFiltrados.map((paciente) => {
-                    const anamnese = anamnesses.find((a) => a.pacienteId === paciente.id)
+                    const anamnese = (anamnesses || []).find((a) => a.pacienteId === paciente.id)
                     return (
                       <TableRow key={paciente.id}>
                         <TableCell className="font-medium">{paciente.nome}</TableCell>
