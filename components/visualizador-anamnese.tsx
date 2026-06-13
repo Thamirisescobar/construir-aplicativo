@@ -1,6 +1,7 @@
 "use client"
 
 import { useClinica } from "@/lib/store"
+import { AnamneseHeader } from "@/components/anamnese-header"
 import {
   Dialog,
   DialogContent,
@@ -56,14 +57,29 @@ export function VisualizadorAnamnese({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="max-h-[85vh] max-w-3xl overflow-y-auto">
-        <DialogHeader>
+      <DialogContent className="max-h-[85vh] max-w-4xl overflow-y-auto print:max-w-full print:h-auto">
+        <DialogHeader className="print:hidden">
           <DialogTitle>Visualizar Anamnese</DialogTitle>
           <DialogDescription>
             Anamnese de {anamnese.pacienteNome} - Preenchida em{" "}
             {new Date(anamnese.dataPreenchimento).toLocaleDateString("pt-BR")}
           </DialogDescription>
         </DialogHeader>
+
+        {/* Header com Logo e Dados da Clínica - Visível na Impressão */}
+        <AnamneseHeader
+          clinicaInfo={{
+            nomeClinica: 'Clínica Thamiris Escobar',
+            logoUrl: 'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/logo-8rscBw0D4MwsEywAY6j5lXQ0OYi9m8.jpeg',
+            responsavel: 'Thamiris Escobar',
+            telefone: '53 98417-7407',
+            whatsapp: '53 98417-7407',
+            instagram: '@thamirisescobar',
+            especialidades: 'Psicopedagogia Clínica, ABA, Neuropsicopedagogia, Neuromodulação, Desenvolvimento Cognitivo'
+          }}
+          pacienteNome={anamnese.pacienteNome}
+          dataPreenchimento={anamnese.dataPreenchimento}
+        />
 
         <div className="space-y-6 text-sm">
           {anamnese.queixaPrincipal && (
