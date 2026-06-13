@@ -15,6 +15,7 @@ import { PacientesView } from "@/components/views/pacientes-view"
 import { SessoesView } from "@/components/views/sessoes-view"
 import { AgendaView } from "@/components/views/agenda-view"
 import { EvolucaoView } from "@/components/views/evolucao-view"
+import { AnamneseView } from "@/components/views/anamnese-view"
 import { useClinica } from "@/lib/store"
 import { toast } from "sonner"
 
@@ -35,6 +36,10 @@ const TITULOS: Record<View, { titulo: string; descricao: string }> = {
   evolucao: {
     titulo: "Evolução",
     descricao: "Acompanhe a evolução clínica por paciente",
+  },
+  anamnese: {
+    titulo: "Anamnese Psicopedagógica",
+    descricao: "Gerencie anamenses online dos pacientes",
   },
 }
 
@@ -92,6 +97,7 @@ export function ClinicaApp() {
           )}
           {view === "agenda" && <AgendaView />}
           {view === "evolucao" && <EvolucaoView />}
+          {view === "anamnese" && <AnamneseView />}
         </main>
       </SidebarInset>
     </SidebarProvider>

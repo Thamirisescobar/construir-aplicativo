@@ -7,7 +7,7 @@ import {
   useState,
   type ReactNode,
 } from "react"
-import type { Paciente, Sessao, Agendamento } from "./types"
+import type { Paciente, Sessao, Agendamento, AnamnesePsicopedagogica } from "./types"
 import { PACIENTES_SEED, SESSOES_SEED, AGENDAMENTOS_SEED } from "./seed-data"
 
 const STORAGE_KEY = "neuromod_clinica_v1"
@@ -16,6 +16,7 @@ interface ClinicaState {
   pacientes: Paciente[]
   sessoes: Sessao[]
   agendamentos: Agendamento[]
+  anamnesses: AnamnesePsicopedagogica[]
 }
 
 interface ClinicaContextValue extends ClinicaState {
@@ -28,6 +29,10 @@ interface ClinicaContextValue extends ClinicaState {
   addAgendamento: (a: Omit<Agendamento, "id">) => void
   updateAgendamento: (id: string, a: Partial<Agendamento>) => void
   removeAgendamento: (id: string) => void
+  addAnamnese: (a: Omit<AnamnesePsicopedagogica, "id">) => string
+  updateAnamnese: (id: string, a: Partial<AnamnesePsicopedagogica>) => void
+  removeAnamnese: (id: string) => void
+  getAnamnesePorPaciente: (pacienteId: string) => AnamnesePsicopedagogica | undefined
   resetDados: () => void
 }
 
@@ -42,6 +47,7 @@ export function ClinicaProvider({ children }: { children: ReactNode }) {
     pacientes: [],
     sessoes: [],
     agendamentos: [],
+    anamnesses: [],
   })
   const [carregado, setCarregado] = useState(false)
 
@@ -55,6 +61,7 @@ export function ClinicaProvider({ children }: { children: ReactNode }) {
           pacientes: PACIENTES_SEED,
           sessoes: SESSOES_SEED,
           agendamentos: AGENDAMENTOS_SEED,
+          anamnesses: [],
         })
       }
     } catch {
@@ -62,6 +69,7 @@ export function ClinicaProvider({ children }: { children: ReactNode }) {
         pacientes: PACIENTES_SEED,
         sessoes: SESSOES_SEED,
         agendamentos: AGENDAMENTOS_SEED,
+        anamnesses: [],
       })
     }
     setCarregado(true)
@@ -92,6 +100,7 @@ export function ClinicaProvider({ children }: { children: ReactNode }) {
         pacientes: s.pacientes.filter((x) => x.id !== id),
         sessoes: s.sessoes.filter((x) => x.pacienteId !== id),
         agendamentos: s.agendamentos.filter((x) => x.pacienteId !== id),
+        anamnesses: s.anamnesses.filter((x) => x.pacienteId !== id),
       })),
     addSessao: (sessao) =>
       setState((s) => ({
@@ -117,11 +126,34 @@ export function ClinicaProvider({ children }: { children: ReactNode }) {
         ...s,
         agendamentos: s.agendamentos.filter((x) => x.id !== id),
       })),
+    addAnamnese: (a) => {
+      const id = gerarId("an")
+      setState((s) => ({
+        ...s,
+        anamnesses: [...s.anamnesses, { ...a, id }],
+      }))
+      return id
+    },
+    updateAnamnese: (id, a) =>
+      setState((s) => ({
+        ...s,
+        anamnesses: s.anamnesses.map((x) =>
+          x.id === id ? { ...x, ...a } : x,
+        ),
+      })),
+    removeAnamnese: (id) =>
+      setState((s) => ({
+        ...s,
+        anamnesses: s.anamnesses.filter((x) => x.id !== id),
+      })),
+    getAnamnesePorPaciente: (pacienteId) =>
+      state.anamnesses.find((a) => a.pacienteId === pacienteId),
     resetDados: () =>
       setState({
         pacientes: PACIENTES_SEED,
         sessoes: SESSOES_SEED,
         agendamentos: AGENDAMENTOS_SEED,
+        anamnesses: [],
       }),
   }
 
