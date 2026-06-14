@@ -1,162 +1,199 @@
-"use client"
+'use client'
 
-import { useState, useMemo } from "react"
+import { useEffect, useState } from 'react'
+import { getAgendamentos, getPacientes } from '@/app/actions/clinica'
 import {
   Card,
   CardContent,
   CardHeader,
   CardTitle,
-  CardDescription,
-} from "@/components/ui/card"
-import { Button } from "@/components/ui/button"
-import { Avatar, AvatarFallback } from "@/components/ui/avatar"
+} from '@/components/ui/card'
 import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu"
-import { Plus, Clock, MoreVertical, Check, X, CheckCheck } from "lucide-react"
-import { useClinica } from "@/lib/store"
-import { formatarData, iniciais } from "@/lib/helpers"
-import { TecnicaBadge } from "@/components/tecnica-badge"
-import { StatusBadge } from "@/components/status-badge"
-import { AgendamentoForm } from "@/components/agendamento-form"
-import type { StatusAgendamento } from "@/lib/types"
-import { toast } from "sonner"
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from '@/components/ui/table'
+import { Badge } from '@/components/ui/badge'
+import { Button } from '@/components/ui/button'
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog'
+import { FormAgendamentoRecorrente } from '@/components/form-agendamento-recorrente'
+import { Plus } from 'lucide-react'
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from '@/components/ui/select'
 
 export function AgendaView() {
-  const { pacientes, agendamentos, updateAgendamento, removeAgendamento } =
-    useClinica()
-  const [formOpen, setFormOpen] = useState(false)
+  const [loading, setLoading] = useState(true)
+  const [agendamentos, setAgendamentos] = useState<any[]>([])
+  const [pacientes, setPacientes] = useState<any[]>([])
+  const [filtroRecorrencia, setFiltroRecorrencia] = useState<'todos' | 'recorrentes' | 'unicos'>('todos')
+  const [pacienteSelecionado, setPacienteSelecionado] = useState<string>('')
+  const [modalAberto, setModalAberto] = useState(false)
 
-  const grupos = useMemo(() => {
-    const ordenados = [...agendamentos].sort((a, b) =>
-      (a.data + a.hora).localeCompare(b.data + b.hora),
-    )
-    const mapa = new Map<string, typeof ordenados>()
-    for (const a of ordenados) {
-      const arr = mapa.get(a.data) ?? []
-      arr.push(a)
-      mapa.set(a.data, arr)
+  useEffect(() => {
+    async function carregarDados() {
+      try {
+        const [agendamentosData, pacientesData] = await Promise.all([
+          getAgendamentos(),
+          getPacientes(),
+        ])
+        setAgendamentos(agendamentosData)
+        setPacientes(pacientesData)
+      } catch (error) {
+        console.error('[v0] Erro ao carregar dados:', error)
+      } finally {
+        setLoading(false)
+      }
     }
-    return Array.from(mapa.entries())
-  }, [agendamentos])
+    carregarDados()
+  }, [])
 
-  const hoje = new Date().toISOString().slice(0, 10)
+  const agendamentosFiltrados = agendamentos.filter((a) => {
+    if (filtroRecorrencia === 'recorrentes' && !a.recorrencia) return false
+    if (filtroRecorrencia === 'unicos' && a.recorrencia) return false
+    return true
+  })
 
-  function mudarStatus(id: string, status: StatusAgendamento) {
-    updateAgendamento(id, { status })
-    toast.success("Status atualizado.")
+  if (loading) {
+    return <div className="text-center py-8">Carregando agenda...</div>
   }
 
   return (
-    <div className="flex flex-col gap-5">
-      <div className="flex items-center justify-between">
-        <p className="text-sm text-muted-foreground">
-          {agendamentos.length} agendamentos
-        </p>
-        <Button onClick={() => setFormOpen(true)} className="gap-2">
-          <Plus className="size-4" />
-          Novo agendamento
+    <div className="space-y-6">
+      {/* Cabeçalho com Botão */}
+      <div className="flex justify-between items-center">
+        <h2 className="text-2xl font-bold">Agenda</h2>
+        <Dialog open={modalAberto} onOpenChange={setModalAberto}>
+          <DialogTrigger asChild>
+            <Button className="bg-pink-500 hover:bg-pink-600 flex gap-2">
+              <Plus className="w-4 h-4" />
+              Novo Agendamento Recorrente
+            </Button>
+          </DialogTrigger>
+          <DialogContent className="max-w-2xl">
+            <DialogHeader>
+              <DialogTitle>Criar Agendamento Recorrente</DialogTitle>
+            </DialogHeader>
+            {!pacienteSelecionado ? (
+              <div className="space-y-4">
+                <p className="text-sm text-gray-600">Selecione um paciente para continuar:</p>
+                <Select value={pacienteSelecionado} onValueChange={setPacienteSelecionado}>
+                  <SelectTrigger>
+                    <SelectValue placeholder="Escolha um paciente..." />
+                  </SelectTrigger>
+                  <SelectContent>
+                    {pacientes.map((p) => (
+                      <SelectItem key={p.id} value={p.id}>
+                        {p.nome}
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+              </div>
+            ) : (
+              <FormAgendamentoRecorrente
+                pacienteId={pacienteSelecionado}
+                pacienteNome={pacientes.find((p) => p.id === pacienteSelecionado)?.nome || ''}
+                onSucesso={() => {
+                  setAgendamentos((prev) => [...prev])
+                  setPacienteSelecionado('')
+                }}
+                onFechar={() => {
+                  setModalAberto(false)
+                  setPacienteSelecionado('')
+                }}
+              />
+            )}
+          </DialogContent>
+        </Dialog>
+      </div>
+
+      {/* Filtros */}
+      <div className="flex gap-2">
+        <Button
+          variant={filtroRecorrencia === 'todos' ? 'default' : 'outline'}
+          onClick={() => setFiltroRecorrencia('todos')}
+          size="sm"
+        >
+          Todos
+        </Button>
+        <Button
+          variant={filtroRecorrencia === 'recorrentes' ? 'default' : 'outline'}
+          onClick={() => setFiltroRecorrencia('recorrentes')}
+          size="sm"
+        >
+          Recorrentes
+        </Button>
+        <Button
+          variant={filtroRecorrencia === 'unicos' ? 'default' : 'outline'}
+          onClick={() => setFiltroRecorrencia('unicos')}
+          size="sm"
+        >
+          Únicos
         </Button>
       </div>
 
-      {grupos.length === 0 && (
-        <Card>
-          <CardContent className="py-12 text-center text-sm text-muted-foreground">
-            Nenhum agendamento. Crie o primeiro!
-          </CardContent>
-        </Card>
-      )}
-
-      <div className="flex flex-col gap-5">
-        {grupos.map(([data, itens]) => (
-          <Card key={data}>
-            <CardHeader>
-              <CardTitle className="flex items-center gap-2 text-base">
-                {formatarData(data)}
-                {data === hoje && (
-                  <span className="rounded-full bg-accent/15 px-2 py-0.5 text-xs font-medium text-accent">
-                    Hoje
-                  </span>
-                )}
-              </CardTitle>
-              <CardDescription>{itens.length} sessão(ões)</CardDescription>
-            </CardHeader>
-            <CardContent className="flex flex-col gap-3">
-              {itens.map((a) => {
-                const p = pacientes.find((x) => x.id === a.pacienteId)
-                return (
-                  <div
-                    key={a.id}
-                    className="flex items-center gap-3 rounded-xl border border-border p-3"
-                  >
-                    <div className="flex w-16 shrink-0 flex-col items-center justify-center rounded-lg bg-secondary py-1.5">
-                      <Clock className="size-3.5 text-muted-foreground" />
-                      <span className="text-sm font-semibold text-secondary-foreground">
-                        {a.hora}
-                      </span>
-                    </div>
-                    <Avatar className="size-9">
-                      <AvatarFallback className="bg-primary/15 text-xs font-semibold text-primary">
-                        {iniciais(p?.nome ?? "?")}
-                      </AvatarFallback>
-                    </Avatar>
-                    <div className="min-w-0 flex-1">
-                      <p className="truncate text-sm font-medium">{p?.nome}</p>
-                      <div className="mt-1">
-                        <TecnicaBadge tecnica={a.tecnica} />
-                      </div>
-                    </div>
-                    <StatusBadge status={a.status} tipo="agendamento" />
-                    <DropdownMenu>
-                      <DropdownMenuTrigger
-                        render={
-                          <Button variant="ghost" size="icon" className="size-8">
-                            <MoreVertical className="size-4" />
-                          </Button>
+      <Card>
+        <CardHeader>
+          <CardTitle>Agendamentos ({agendamentosFiltrados.length})</CardTitle>
+        </CardHeader>
+        <CardContent>
+          <div className="overflow-x-auto">
+            <Table>
+              <TableHeader>
+                <TableRow>
+                  <TableHead>Data</TableHead>
+                  <TableHead>Hora</TableHead>
+                  <TableHead>Técnica</TableHead>
+                  <TableHead>Recorrência</TableHead>
+                  <TableHead>Status</TableHead>
+                </TableRow>
+              </TableHeader>
+              <TableBody>
+                {agendamentosFiltrados.map((a) => (
+                  <TableRow key={a.id}>
+                    <TableCell>{a.data}</TableCell>
+                    <TableCell>{a.hora}</TableCell>
+                    <TableCell>{a.tecnica}</TableCell>
+                    <TableCell>
+                      {a.recorrencia ? (
+                        <Badge className="bg-blue-100 text-blue-800">
+                          {a.semanas} sem - {JSON.parse(a.diasSemana || '[]').length}x/sem
+                        </Badge>
+                      ) : (
+                        <Badge variant="outline">Único</Badge>
+                      )}
+                    </TableCell>
+                    <TableCell>
+                      <Badge
+                        variant={
+                          a.status === 'concluido' ? 'secondary' : 'default'
                         }
-                      />
-                      <DropdownMenuContent align="end">
-                        <DropdownMenuItem
-                          onClick={() => mudarStatus(a.id, "confirmado")}
-                        >
-                          <Check className="size-4" />
-                          Confirmar
-                        </DropdownMenuItem>
-                        <DropdownMenuItem
-                          onClick={() => mudarStatus(a.id, "concluido")}
-                        >
-                          <CheckCheck className="size-4" />
-                          Marcar como concluído
-                        </DropdownMenuItem>
-                        <DropdownMenuItem
-                          onClick={() => mudarStatus(a.id, "cancelado")}
-                        >
-                          <X className="size-4" />
-                          Cancelar
-                        </DropdownMenuItem>
-                        <DropdownMenuItem
-                          variant="destructive"
-                          onClick={() => {
-                            removeAgendamento(a.id)
-                            toast.success("Agendamento removido.")
-                          }}
-                        >
-                          Excluir
-                        </DropdownMenuItem>
-                      </DropdownMenuContent>
-                    </DropdownMenu>
-                  </div>
-                )
-              })}
-            </CardContent>
-          </Card>
-        ))}
-      </div>
-
-      <AgendamentoForm open={formOpen} onOpenChange={setFormOpen} />
+                      >
+                        {a.status}
+                      </Badge>
+                    </TableCell>
+                  </TableRow>
+                ))}
+                {agendamentosFiltrados.length === 0 && (
+                  <TableRow>
+                    <TableCell colSpan={5} className="py-10 text-center text-sm text-muted-foreground">
+                      Nenhum agendamento encontrado.
+                    </TableCell>
+                  </TableRow>
+                )}
+              </TableBody>
+            </Table>
+          </div>
+        </CardContent>
+      </Card>
     </div>
   )
 }

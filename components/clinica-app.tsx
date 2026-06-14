@@ -1,22 +1,21 @@
 "use client"
 
-import { useState } from "react"
+import { useState, useEffect } from "react"
 import {
   SidebarProvider,
   SidebarInset,
   SidebarTrigger,
 } from "@/components/ui/sidebar"
 import { Separator } from "@/components/ui/separator"
-import { Button } from "@/components/ui/button"
-import { RotateCcw } from "lucide-react"
 import { AppSidebar, type View } from "@/components/app-sidebar"
 import { DashboardView } from "@/components/views/dashboard-view"
 import { PacientesView } from "@/components/views/pacientes-view"
 import { SessoesView } from "@/components/views/sessoes-view"
 import { AgendaView } from "@/components/views/agenda-view"
 import { EvolucaoView } from "@/components/views/evolucao-view"
-import { useClinica } from "@/lib/store"
-import { toast } from "sonner"
+import { AnamneseView } from "@/components/views/anamnese-view"
+import { DashboardFinanceiroView } from "@/components/views/financeiro-view"
+import { ConfiguracoesView } from "@/components/views/configuracoes-view"
 
 const TITULOS: Record<View, { titulo: string; descricao: string }> = {
   dashboard: {
@@ -36,12 +35,42 @@ const TITULOS: Record<View, { titulo: string; descricao: string }> = {
     titulo: "Evolução",
     descricao: "Acompanhe a evolução clínica por paciente",
   },
+  anamnese: {
+    titulo: "Anamnese Psicopedagógica",
+    descricao: "Gerencie anamenses online dos pacientes",
+  },
+  financeiro: {
+    titulo: "Financeiro",
+    descricao: "Gerencie faturamentos e acompanhe a saúde financeira",
+  },
+  configuracoes: {
+    titulo: "Configurações",
+    descricao: "Gerencie os dados da sua clínica",
+  },
 }
 
 export function ClinicaApp() {
   const [view, setView] = useState<View>("dashboard")
   const [filtroSessoes, setFiltroSessoes] = useState<string | undefined>()
-  const { resetDados } = useClinica()
+  const [clinicaInfo, setClinicaInfo] = useState<any>(null)
+  const [loadingClinica, setLoadingClinica] = useState(true)
+
+  useEffect(() => {
+    const loadClinicaInfo = async () => {
+      try {
+        const response = await fetch('/api/clinica/get')
+        if (response.ok) {
+          const info = await response.json()
+          setClinicaInfo(info)
+        }
+      } catch (err) {
+        console.error('Error loading clinica info:', err)
+      } finally {
+        setLoadingClinica(false)
+      }
+    }
+    loadClinicaInfo()
+  }, [])
 
   function irParaSessoes(pacienteId: string) {
     setFiltroSessoes(pacienteId)
@@ -68,22 +97,10 @@ export function ClinicaApp() {
               {TITULOS[view].descricao}
             </p>
           </div>
-          <Button
-            variant="ghost"
-            size="sm"
-            className="gap-2 text-muted-foreground"
-            onClick={() => {
-              resetDados()
-              toast.success("Dados de exemplo restaurados.")
-            }}
-          >
-            <RotateCcw className="size-4" />
-            <span className="hidden sm:inline">Restaurar exemplo</span>
-          </Button>
         </header>
 
         <main className="flex-1 p-4 sm:p-6">
-          {view === "dashboard" && <DashboardView />}
+          {view === "dashboard" && <DashboardView onNavigate={trocarView} />}
           {view === "pacientes" && (
             <PacientesView onVerSessoes={irParaSessoes} />
           )}
@@ -92,6 +109,11 @@ export function ClinicaApp() {
           )}
           {view === "agenda" && <AgendaView />}
           {view === "evolucao" && <EvolucaoView />}
+          {view === "anamnese" && <AnamneseView />}
+          {view === "financeiro" && <DashboardFinanceiroView />}
+          {view === "configuracoes" && !loadingClinica && clinicaInfo && (
+            <ConfiguracoesView clinicaInfo={clinicaInfo} />
+          )}
         </main>
       </SidebarInset>
     </SidebarProvider>

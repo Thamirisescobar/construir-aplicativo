@@ -1,19 +1,19 @@
 import { Analytics } from '@vercel/analytics/next'
 import type { Metadata, Viewport } from 'next'
-import { Geist, Geist_Mono } from 'next/font/google'
+import { Playfair_Display } from 'next/font/google'
 import { Toaster } from '@/components/ui/sonner'
 import './globals.css'
 
-const geistSans = Geist({ variable: '--font-geist-sans', subsets: ['latin'] })
-const geistMono = Geist_Mono({
-  variable: '--font-geist-mono',
+const playfair = Playfair_Display({
+  variable: '--font-heading',
   subsets: ['latin'],
+  weight: ['400', '600', '700', '900'],
 })
 
 export const metadata: Metadata = {
-  title: 'NeuroMod · Gestão de Pacientes de Neuromodulação',
+  title: 'Clínica Thamiris Escobar · Psicopedagogia Clínica | ABA • Neuromodulação • Desenvolvimento Cognitivo',
   description:
-    'Acompanhe pacientes, sessões, agenda e evolução clínica em neuromodulação (ETCC/tDCS, Neurofeedback, Biofeedback, HRV, Fotobiomodulação e tVNS).',
+    'Gestão completa de pacientes em psicopedagogia clínica, ABA (Análise do Comportamento Aplicada), neuromodulação (ETCC/tDCS, Neurofeedback, Biofeedback, HRV, Fotobiomodulação e tVNS) e desenvolvimento cognitivo. Acompanhe pacientes, sessões, agenda e evolução clínica.',
   generator: 'v0.app',
   icons: {
     icon: [
@@ -48,7 +48,7 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="pt-BR" className={`${geistSans.variable} ${geistMono.variable} bg-background`}>
+    <html lang="pt-BR" className={`${playfair.variable} bg-background`}>
       <body className="font-sans antialiased">
         {children}
         <Toaster />

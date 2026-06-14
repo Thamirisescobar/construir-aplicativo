@@ -1,13 +1,14 @@
-"use client"
+'use client'
 
-import { useMemo } from "react"
+import { useEffect, useState } from 'react'
+import { getPacientes, getSessoes } from '@/app/actions/clinica'
 import {
   Card,
   CardContent,
   CardHeader,
   CardTitle,
   CardDescription,
-} from "@/components/ui/card"
+} from '@/components/ui/card'
 import {
   ResponsiveContainer,
   BarChart,
@@ -19,14 +20,10 @@ import {
   PieChart,
   Pie,
   Cell,
-} from "recharts"
-import { Users, Activity, CalendarClock, TrendingUp } from "lucide-react"
-import { useClinica } from "@/lib/store"
-import { TECNICAS } from "@/lib/types"
-import { CORES_TECNICA, formatarData, iniciais } from "@/lib/helpers"
-import { TecnicaBadge } from "@/components/tecnica-badge"
-import { StatusBadge } from "@/components/status-badge"
-import { Avatar, AvatarFallback } from "@/components/ui/avatar"
+} from 'recharts'
+import { Users, Activity, CalendarClock, TrendingUp } from 'lucide-react'
+import { CORES_TECNICA } from '@/lib/helpers'
+import { WelcomeSection } from '@/components/welcome-section'
 
 function MetricCard({
   titulo,
@@ -48,216 +45,183 @@ function MetricCard({
           className="flex size-12 shrink-0 items-center justify-center rounded-2xl"
           style={{
             backgroundColor: `color-mix(in oklch, ${cor} 18%, transparent)`,
-            color: cor,
           }}
         >
-          <Icon className="size-6" />
+          <Icon className="size-6" style={{ color: cor }} />
         </div>
-        <div className="min-w-0">
-          <p className="text-sm text-muted-foreground">{titulo}</p>
-          <p className="text-2xl font-bold text-foreground">{valor}</p>
-          <p className="truncate text-xs text-muted-foreground">{sub}</p>
+        <div className="flex-1">
+          <p className="text-sm font-medium text-muted-foreground">{titulo}</p>
+          <p className="text-2xl font-bold">{valor}</p>
+          <p className="text-xs text-muted-foreground">{sub}</p>
         </div>
       </CardContent>
     </Card>
   )
 }
 
-export function DashboardView() {
-  const { pacientes, sessoes, agendamentos } = useClinica()
+export function DashboardView({ onNavigate }: { onNavigate?: (view: string) => void } = {}) {
+  const [loading, setLoading] = useState(true)
+  const [pacientes, setPacientes] = useState<any[]>([])
+  const [sessoes, setSessoes] = useState<any[]>([])
 
-  const ativos = pacientes.filter((p) => p.status === "ativo").length
-  const hoje = new Date().toISOString().slice(0, 10)
-  const proximos = agendamentos
-    .filter((a) => a.data >= hoje && a.status !== "cancelado")
-    .sort((a, b) => (a.data + a.hora).localeCompare(b.data + b.hora))
+  useEffect(() => {
+    async function carregarDados() {
+      try {
+        const [pacs, sess] = await Promise.all([
+          getPacientes(),
+          getSessoes(),
+        ])
+        setPacientes(pacs)
+        setSessoes(sess)
+      } catch (error) {
+        console.error('[v0] Erro ao carregar dados:', error)
+      } finally {
+        setLoading(false)
+      }
+    }
+    carregarDados()
+  }, [])
 
-  const sessoesPorTecnica = useMemo(
-    () =>
-      TECNICAS.map((t) => ({
-        tecnica: t,
-        nome: t.length > 10 ? t.slice(0, 9) + "…" : t,
-        total: sessoes.filter((s) => s.tecnica === t).length,
-      })).filter((x) => x.total > 0),
-    [sessoes],
+  if (loading) {
+    return <div className="text-center py-8">Carregando dados...</div>
+  }
+
+  const pacientesAtivos = pacientes.filter((p) => p.status === 'ativo').length
+  const totalSessoes = sessoes.length
+  const tecnicasUsadas = new Set(sessoes.map((s) => s.tecnica)).size
+
+  // Agrupar sessões por técnica
+  const sessoesPorTecnica = sessoes.reduce(
+    (acc, s) => {
+      const existing = acc.find((x) => x.tecnica === s.tecnica)
+      if (existing) existing.count++
+      else acc.push({ tecnica: s.tecnica, count: 1 })
+      return acc
+    },
+    [] as { tecnica: string; count: number }[]
   )
 
-  const statusData = useMemo(() => {
-    const grupos = [
-      { nome: "Ativo", chave: "ativo", cor: "var(--chart-1)" },
-      { nome: "Pausado", chave: "pausado", cor: "var(--chart-2)" },
-      { nome: "Concluído", chave: "concluido", cor: "var(--chart-4)" },
-    ]
-    return grupos
-      .map((g) => ({
-        ...g,
-        valor: pacientes.filter((p) => p.status === g.chave).length,
-      }))
-      .filter((g) => g.valor > 0)
-  }, [pacientes])
+  // Status dos pacientes
+  const statusPacientes = pacientes.reduce(
+    (acc, p) => {
+      const existing = acc.find((x) => x.status === p.status)
+      if (existing) existing.count++
+      else acc.push({ status: p.status, count: 1 })
+      return acc
+    },
+    [] as { status: string; count: number }[]
+  )
 
   return (
-    <div className="flex flex-col gap-6">
-      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+    <div className="space-y-6">
+      {/* Seção de Boas-vindas */}
+      <WelcomeSection onNavigate={onNavigate} />
+
+      {/* Divisor */}
+      <div className="border-t border-gray-200" />
+
+      {/* Análise Detalhada */}
+      <div>
+        <h2 className="text-lg font-semibold text-gray-900 mb-6">Análise Detalhada</h2>
+
+        {/* Cards de Métricas */}
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4 mb-6">
         <MetricCard
-          titulo="Pacientes ativos"
-          valor={ativos}
+          titulo="Pacientes Ativos"
+          valor={pacientesAtivos}
           sub={`${pacientes.length} no total`}
           icon={Users}
-          cor="var(--chart-1)"
+          cor="oklch(0.68 0.13 195)"
         />
         <MetricCard
-          titulo="Sessões realizadas"
-          valor={sessoes.length}
-          sub="todas as técnicas"
+          titulo="Sessões Realizadas"
+          valor={totalSessoes}
+          sub="Até agora"
           icon={Activity}
-          cor="var(--chart-3)"
+          cor="oklch(0.72 0.16 45)"
         />
         <MetricCard
           titulo="Agendamentos"
-          valor={proximos.length}
-          sub="próximas sessões"
+          valor="—"
+          sub="Próximos 7 dias"
           icon={CalendarClock}
-          cor="var(--color-accent)"
+          cor="oklch(0.7 0.15 290)"
         />
         <MetricCard
-          titulo="Técnicas em uso"
-          valor={sessoesPorTecnica.length}
-          sub="modalidades aplicadas"
+          titulo="Técnicas em Uso"
+          valor={tecnicasUsadas}
+          sub={`De ${6} disponíveis`}
           icon={TrendingUp}
-          cor="var(--chart-4)"
+          cor="oklch(0.72 0.15 145)"
         />
-      </div>
+        </div>
 
-      <div className="grid gap-6 lg:grid-cols-3">
-        <Card className="lg:col-span-2">
+        {/* Gráficos */}
+        <div className="grid gap-6 lg:grid-cols-2">
+        {/* Gráfico de Sessões por Técnica */}
+        <Card>
           <CardHeader>
-            <CardTitle>Sessões por técnica</CardTitle>
+            <CardTitle>Sessões por Técnica</CardTitle>
             <CardDescription>
-              Distribuição das sessões realizadas por modalidade
+              Distribuição de sessões realizadas
             </CardDescription>
           </CardHeader>
           <CardContent>
-            <ResponsiveContainer width="100%" height={280}>
+            <ResponsiveContainer width="100%" height={300}>
               <BarChart data={sessoesPorTecnica}>
-                <CartesianGrid strokeDasharray="3 3" stroke="var(--border)" vertical={false} />
+                <CartesianGrid strokeDasharray="3 3" stroke="var(--border)" />
                 <XAxis
-                  dataKey="nome"
-                  tick={{ fill: "var(--muted-foreground)", fontSize: 12 }}
-                  tickLine={false}
-                  axisLine={false}
+                  dataKey="tecnica"
+                  tick={{ fontSize: 12 }}
+                  stroke="var(--muted-foreground)"
                 />
-                <YAxis
-                  allowDecimals={false}
-                  tick={{ fill: "var(--muted-foreground)", fontSize: 12 }}
-                  tickLine={false}
-                  axisLine={false}
-                />
+                <YAxis tick={{ fontSize: 12 }} stroke="var(--muted-foreground)" />
                 <Tooltip
-                  cursor={{ fill: "var(--muted)" }}
                   contentStyle={{
-                    backgroundColor: "var(--popover)",
-                    border: "1px solid var(--border)",
-                    borderRadius: "0.75rem",
-                    color: "var(--popover-foreground)",
+                    backgroundColor: 'var(--card)',
+                    border: '1px solid var(--border)',
                   }}
                 />
-                <Bar dataKey="total" radius={[8, 8, 0, 0]} name="Sessões">
-                  {sessoesPorTecnica.map((entry) => (
-                    <Cell
-                      key={entry.tecnica}
-                      fill={CORES_TECNICA[entry.tecnica]}
-                    />
-                  ))}
-                </Bar>
+                <Bar dataKey="count" fill="oklch(0.68 0.13 195)" radius={4} />
               </BarChart>
             </ResponsiveContainer>
           </CardContent>
         </Card>
 
+        {/* Gráfico de Status dos Pacientes */}
         <Card>
           <CardHeader>
-            <CardTitle>Status dos pacientes</CardTitle>
-            <CardDescription>Distribuição atual</CardDescription>
+            <CardTitle>Status dos Pacientes</CardTitle>
+            <CardDescription>Distribuição por situação</CardDescription>
           </CardHeader>
           <CardContent>
-            <ResponsiveContainer width="100%" height={200}>
+            <ResponsiveContainer width="100%" height={300}>
               <PieChart>
                 <Pie
-                  data={statusData}
-                  dataKey="valor"
-                  nameKey="nome"
-                  innerRadius={50}
-                  outerRadius={80}
-                  paddingAngle={3}
+                  data={statusPacientes}
+                  dataKey="count"
+                  nameKey="status"
+                  cx="50%"
+                  cy="50%"
+                  outerRadius={100}
+                  label={(entry) => `${entry.status}: ${entry.count}`}
                 >
-                  {statusData.map((entry) => (
-                    <Cell key={entry.chave} fill={entry.cor} />
-                  ))}
+                  <Cell fill="oklch(0.68 0.13 195)" />
+                  <Cell fill="oklch(0.72 0.16 45)" />
+                  <Cell fill="oklch(0.65 0.15 290)" />
                 </Pie>
                 <Tooltip
                   contentStyle={{
-                    backgroundColor: "var(--popover)",
-                    border: "1px solid var(--border)",
-                    borderRadius: "0.75rem",
-                    color: "var(--popover-foreground)",
+                    backgroundColor: 'var(--card)',
+                    border: '1px solid var(--border)',
                   }}
                 />
               </PieChart>
             </ResponsiveContainer>
-            <div className="mt-2 flex flex-wrap justify-center gap-3">
-              {statusData.map((s) => (
-                <div key={s.chave} className="flex items-center gap-1.5 text-xs">
-                  <span
-                    className="size-2.5 rounded-full"
-                    style={{ backgroundColor: s.cor }}
-                  />
-                  <span className="text-muted-foreground">
-                    {s.nome} ({s.valor})
-                  </span>
-                </div>
-              ))}
-            </div>
           </CardContent>
         </Card>
       </div>
-
-      <Card>
-        <CardHeader>
-          <CardTitle>Próximas sessões</CardTitle>
-          <CardDescription>Agendamentos a partir de hoje</CardDescription>
-        </CardHeader>
-        <CardContent className="flex flex-col gap-3">
-          {proximos.length === 0 && (
-            <p className="py-6 text-center text-sm text-muted-foreground">
-              Nenhuma sessão agendada.
-            </p>
-          )}
-          {proximos.slice(0, 5).map((a) => {
-            const p = pacientes.find((x) => x.id === a.pacienteId)
-            return (
-              <div
-                key={a.id}
-                className="flex items-center gap-3 rounded-xl border border-border bg-card p-3"
-              >
-                <Avatar className="size-9">
-                  <AvatarFallback className="bg-primary/15 text-xs font-semibold text-primary">
-                    {iniciais(p?.nome ?? "?")}
-                  </AvatarFallback>
-                </Avatar>
-                <div className="min-w-0 flex-1">
-                  <p className="truncate text-sm font-medium">{p?.nome}</p>
-                  <p className="text-xs text-muted-foreground">
-                    {formatarData(a.data)} às {a.hora}
-                  </p>
-                </div>
-                <TecnicaBadge tecnica={a.tecnica} />
-                <StatusBadge status={a.status} tipo="agendamento" />
-              </div>
-            )
-          })}
-        </CardContent>
-      </Card>
+      </div>
     </div>
   )
 }
