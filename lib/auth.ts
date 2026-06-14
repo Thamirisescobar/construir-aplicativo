@@ -33,6 +33,8 @@ export const auth = betterAuth({
     // V0 Preview/Runtime (*.vusercontent.net) - onde o preview realmente roda
     'https://*.vusercontent.net',
     'http://*.vusercontent.net',
+    // Vercel Preview deployments (subdomínios dinâmicos *.vercel.app)
+    'https://*.vercel.app',
     // Vercel Preview/Production
     ...(process.env.VERCEL_URL ? [`https://${process.env.VERCEL_URL}`] : []),
     ...(process.env.VERCEL_PROJECT_PRODUCTION_URL
